@@ -5,6 +5,7 @@ Punto de entrada principal — Flappy Bird con Control de Cámara.
 Uso:
     python main.py              Ejecutar el juego Flappy Bird
     python main.py gestures     Ejecutar el detector de gestos
+    python main.py --debug      Mostrar también los logs internos (SDL, MediaPipe)
 """
 import sys
 import os
@@ -21,14 +22,18 @@ _SCRIPTS = {
 
 if __name__ == "__main__":
     # Determinar qué script ejecutar
+    args = sys.argv[1:]
     target = "game"
-    if len(sys.argv) > 1 and sys.argv[1] in ("gestures", "gesture", "gestos"):
+    if args and args[0] in ("gestures", "gesture", "gestos"):
         target = "gestures"
+        args = args[1:]
 
     script = _SCRIPTS[target]
     if not os.path.exists(script):
         print(f"ERROR: No se encontró {script}")
         sys.exit(1)
 
-    print(f"Ejecutando: {os.path.basename(script)}")
-    sys.exit(subprocess.call([sys.executable, script]))
+    try:
+        sys.exit(subprocess.call([sys.executable, script, *args]))
+    except KeyboardInterrupt:
+        sys.exit(130)
