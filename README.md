@@ -39,8 +39,8 @@ Este proyecto combina **visión por computadora** con un **videojuego clásico**
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/Jenaro112/Penales.git
-cd Penales
+git clone https://github.com/Jenaro112/Flappy_Bird_con_camara.git
+cd Flappy_Bird_con_camara
 ```
 
 ### 2. Crear entorno virtual
